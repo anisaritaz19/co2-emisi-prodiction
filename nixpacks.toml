@@ -1,0 +1,11 @@
+[providers]
+python = "3.11"
+
+[build]
+installCommand = "pip install -r requirements.txt"
+
+[deploy]
+startCommand = "gunicorn app:app --bind 0.0.0.0:$PORT"
+
+[build.env]
+TF_CPP_MIN_LOG_LEVEL = "2"
